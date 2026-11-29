@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // One place for the backend URL. Set VITE_API_URL in .env (e.g. http://localhost:5000/api)
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://less-tabbe-gamma.vercel.app/',
+  baseURL: import.meta.env.VITE_API_URL || 'https://less-tab.onrender.com',
   timeout: 10000,
 });
 
