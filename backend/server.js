@@ -14,7 +14,7 @@ const app = express();
 // Behind a hosting proxy (Railway, Render...) so rate limits use the visitor's real IP
 if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
 app.use(helmet());
-const allowed = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map(s => s.trim().replace(/\/+$/, ''));
+const allowed = (process.env.CLIENT_URL || 'http://localhost:5173' || 'https://lesstab.netlify.app').split(',').map(s => s.trim().replace(/\/+$/, ''));
 app.use(cors({
   // In development any localhost port is accepted, so a changed Vite port does not break the app
   origin: (origin, cb) => cb(null, !origin || allowed.includes(origin) || (process.env.NODE_ENV !== 'production' && /^http:\/\/localhost:\d+$/.test(origin))),
