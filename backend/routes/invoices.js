@@ -6,7 +6,10 @@ const { auth, allow } = require('../middleware/auth');
 const SELECT =
   "SELECT CONCAT('INV-', LPAD(i.id, 5, '0')) AS id, i.patient, i.description AS `desc`, " +
   "DATE_FORMAT(i.created_at, '%Y-%m-%d') AS `date`, i.amount, i.status, p.method, p.provider_ref AS txn " +
-  "FROM invoices i LEFT JOIN payments p ON p.id = (SELECT MAX(id) FROM payments WHERE invoice_id = i.id AND status = 'success')";
+  "FROM invoices i " +
+  // latest successful payment per invoice, joined through a derived table (portable across MySQL, MariaDB and TiDB)
+  "LEFT JOIN (SELECT invoice_id, MAX(id) AS pid FROM payments WHERE status = 'success' GROUP BY invoice_id) lp ON lp.invoice_id = i.id " +
+  "LEFT JOIN payments p ON p.id = lp.pid";
 const METHODS = ['UPI', 'Net Banking', 'Card'];
 const toId = s => { const m = /^INV-(\d+)$/.exec(s || ''); return m ? Number(m[1]) : 0; };
 

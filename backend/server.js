@@ -5,7 +5,7 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const db = require('./db');
 
-if (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'change-me') {
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET === '3e2d2400360441155e6c3f90aa1f3b13b4b2a1a5902c015d708efefb6fe2575935466e45b3f6e2873e642932f96a59fb') {
   console.error('Set a strong JWT_SECRET in .env before starting the server.');
   process.exit(1);
 }
@@ -14,7 +14,7 @@ const app = express();
 // Behind a hosting proxy (Railway, Render...) so rate limits use the visitor's real IP
 if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
 app.use(helmet());
-const allowed = (process.env.CLIENT_URL || 'http://localhost:5173' || 'https://lesstab.netlify.app').split(',').map(s => s.trim().replace(/\/+$/, ''));
+const allowed = (process.env.CLIENT_URL || ' https://lesstab.netlify.app').split(',').map(s => s.trim().replace(/\/+$/, ''));
 app.use(cors({
   // In development any localhost port is accepted, so a changed Vite port does not break the app
   origin: (origin, cb) => cb(null, !origin || allowed.includes(origin) || (process.env.NODE_ENV !== 'production' && /^http:\/\/localhost:\d+$/.test(origin))),
